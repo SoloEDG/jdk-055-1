@@ -4,6 +4,7 @@ const cameraNames: Record<CameraId, string> = {
   close: "主唱特写",
   side: "侧台跟拍",
   overhead: "舞台俯拍",
+  greenscreen: "绿幕机位",
 };
 export function cutLabel(from: CameraId, to: CameraId) {
   return `${cameraNames[from]} → ${cameraNames[to]}`;

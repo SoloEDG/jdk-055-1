@@ -4,8 +4,35 @@ import { GraphicsPanel, GraphicOverlay } from "../features/graphics";
 import { AudioPanel, useAudioMonitor } from "../features/audio";
 import { SwitcherPanel } from "../features/switcher";
 import { ReviewPanel } from "../features/review";
+import { GreenscreenCanvas, GreenscreenPanel } from "../features/greenscreen";
 import { timecode } from "../shared/time";
 import { useStudio } from "./useStudio";
+
+function MonitorCanvas({
+  cameraId,
+  studio,
+  time,
+  label,
+}: {
+  cameraId: string;
+  studio: ReturnType<typeof useStudio>;
+  time: number;
+  label: string;
+}) {
+  if (cameraId === "greenscreen") {
+    return (
+      <GreenscreenCanvas
+        session={studio.replaySession ?? studio.green}
+        time={time}
+        onResult={studio.replaySession ? undefined : studio.pushGreenStats}
+        label={label}
+      />
+    );
+  }
+  const camera = cameras.find((item) => item.id === cameraId)!;
+  return <CameraCanvas camera={camera} time={time} label={label} />;
+}
+
 export function Workspace() {
   const studio = useStudio();
   const [monitor, setMonitor] = useState(false);
@@ -31,7 +58,12 @@ export function Workspace() {
               {previewCamera.name}
             </h2>
             <div className="video-frame">
-              <CameraCanvas camera={previewCamera} time={studio.time} label="预监画面" />
+              <MonitorCanvas
+                cameraId={studio.preview}
+                studio={studio}
+                time={studio.time}
+                label="预监画面"
+              />
               <GraphicOverlay graphic={studio.graphic} />
             </div>
           </section>
@@ -41,7 +73,12 @@ export function Workspace() {
               {programCamera.name}
             </h2>
             <div className="video-frame">
-              <CameraCanvas camera={programCamera} time={studio.outputTime} label="节目画面" />
+              <MonitorCanvas
+                cameraId={studio.output.camera}
+                studio={studio}
+                time={studio.outputTime}
+                label="节目画面"
+              />
               <GraphicOverlay graphic={studio.output.graphic} />
             </div>
           </section>
@@ -54,12 +91,33 @@ export function Workspace() {
               program={studio.program.camera}
               select={studio.setPreview}
             />
+            {studio.preview === "greenscreen" && (
+              <GreenscreenPanel
+                session={studio.green}
+                time={studio.time}
+                stats={studio.stats}
+                draft={studio.draft}
+                onCapturePlate={studio.capturePlate}
+                onAddPoint={studio.addGarmentPoint}
+                onClosePolygon={studio.closeGarmentPolygon}
+                onUndoPoint={studio.undoGarmentPoint}
+                onClearGarments={studio.clearGarments}
+                onRecordFrame={studio.recordGreenFrame}
+                onBackdrop={studio.setBackdrop}
+                onView={studio.setGreenView}
+                onParam={studio.setGreenParam}
+                onReviewHold={studio.reviewHold}
+                onApprove={studio.approveGreen}
+                onConfirmOrder={studio.confirmArmOrder}
+              />
+            )}
             <SwitcherPanel
               time={studio.time}
               running={studio.running}
               toggle={studio.toggle}
               take={studio.take}
-              canTake={!studio.review}
+              canTake={!studio.review && !studio.greenTakeBlocked}
+              greenBlocked={studio.greenTakeBlocked}
             />
             <ReviewPanel
               cues={studio.cues}

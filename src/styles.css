@@ -395,7 +395,7 @@ dd {
 }
 .camera-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 10px;
 }
 .camera-grid > button {
@@ -467,6 +467,112 @@ meter {
 }
 .time-display {
   color: #c1bbe0;
+}
+.greenscreen-panel {
+  border: 1px solid var(--border);
+  border-top: 3px solid #57c78f;
+  background: var(--panel);
+  margin-bottom: 20px;
+}
+.greenscreen-panel h3 {
+  font-size: 12px;
+  margin: 18px 0 8px;
+  color: var(--text);
+}
+.key-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  padding: 0;
+  margin: 0 0 14px;
+}
+.key-steps li {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-size: 10px;
+  color: var(--muted);
+  padding: 7px 4px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  text-align: center;
+}
+.key-steps li span {
+  font: 11px var(--mono);
+}
+.key-steps li.done {
+  color: #9be7a8;
+  border-color: #4d8f68;
+  background: #1d2f26;
+}
+.garment-picker canvas {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+.garment-picker .segmented button {
+  font-size: 11px;
+  padding-inline: 6px;
+}
+.backdrop-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+.backdrop-grid button {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 7px 4px;
+  font-size: 10px;
+}
+.backdrop-grid button em {
+  font-style: normal;
+  color: var(--muted);
+  font-size: 9px;
+}
+.backdrop-swatch {
+  width: 100%;
+  height: 26px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  display: block;
+}
+.edge-log {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: grid;
+  gap: 5px;
+}
+.edge-log li {
+  display: flex;
+  gap: 10px;
+  font-size: 11px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.edge-log li.pending {
+  border-color: #b07a3a;
+}
+.edge-log li.ok {
+  border-color: #4d8f68;
+}
+.blocker-list {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  font-size: 11px;
+  line-height: 1.9;
+}
+.green-snapshot {
+  margin: 6px 0 0;
+  padding: 4px 10px 8px;
+}
+.green-snapshot dd {
+  font-size: 10px;
 }
 .drone-app {
   --base: #0e162c;
